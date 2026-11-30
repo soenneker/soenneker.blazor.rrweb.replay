@@ -62,10 +62,10 @@ test('live mode accepts an empty initial stream and validates appended events', 
     const replay = createInterop();
     replay.create('live', root, '[]', '{"speed":1,"liveMode":true}');
     replay.startLive('live', 100);
-    replay.addEvent('live', '{"type":4,"data":{},"timestamp":110}');
+    replay.addEvent('live', { type: 4, data: {}, timestamp: 110 });
     assert.equal(instances[0].baseline, 100);
     assert.equal(instances[0].events.length, 1);
-    assert.throws(() => replay.addEvent('live', '{}'), /Each rrweb event/);
+    assert.throws(() => replay.addEvent('live', {}), /Each rrweb event/);
     replay.dispose();
 });
 

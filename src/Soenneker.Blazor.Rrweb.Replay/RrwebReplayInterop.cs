@@ -96,7 +96,7 @@ public sealed class RrwebReplayInterop : IRrwebReplayInterop
         => Invoke<double>("getDuration", cancellationToken, id);
 
     public ValueTask AddEvent(string id, JsonElement recordedEvent, CancellationToken cancellationToken = default)
-        => InvokeVoid("addEvent", cancellationToken, id, recordedEvent.GetRawText());
+        => InvokeVoid("addEvent", cancellationToken, id, recordedEvent);
 
     public ValueTask StartLive(string id, double? baselineTime = null, CancellationToken cancellationToken = default)
     {

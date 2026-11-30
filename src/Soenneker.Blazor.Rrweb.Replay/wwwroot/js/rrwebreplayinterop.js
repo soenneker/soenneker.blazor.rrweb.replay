@@ -113,8 +113,7 @@ export function createInterop() {
         setFitToContainer,
         getCurrentTime(id) { return Math.max(0, get(id).player.getCurrentTime()); },
         getDuration(id) { return get(id).player.getMetaData().totalTime; },
-        addEvent(id, eventJson) {
-            const event = JSON.parse(eventJson);
+        addEvent(id, event) {
             validateEvent(event);
             get(id).player.addEvent(event);
         },
