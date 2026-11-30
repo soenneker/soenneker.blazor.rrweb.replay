@@ -86,13 +86,19 @@ export function createInterop() {
             if (!root || root.nodeType !== 1 || !root.isConnected) throw new Error("A rendered replay host element is required.");
             const Replayer = globalThis.rrwebReplay?.Replayer;
             if (typeof Replayer !== "function") throw new Error("rrweb replay resources are not loaded.");
-            const events = JSON.parse(eventsJson);
+            const events = typeof eventsJson === "string" ? JSON.parse(eventsJson) : eventsJson;
             const options = JSON.parse(optionsJson);
             if (!Array.isArray(events) || (!options.liveMode && events.length < 2))
                 throw new Error("Replay requires at least two recorded events.");
             if (!Number.isFinite(options.speed) || options.speed <= 0) throw new Error("Replay speed must be positive.");
-            events.forEach(validateEvent);
-            events.sort((a, b) => a.timestamp - b.timestamp);
+            let ordered = true;
+            let previous = -Infinity;
+            for (const event of events) {
+                validateEvent(event);
+                if (event.timestamp < previous) ordered = false;
+                previous = event.timestamp;
+            }
+            if (!ordered) events.sort((a, b) => a.timestamp - b.timestamp);
             const player = new Replayer(events, { ...options, root });
             players.set(id, { player, root, liveMode: !!options.liveMode, stopFitting: null });
         },

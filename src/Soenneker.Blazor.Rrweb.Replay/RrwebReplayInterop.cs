@@ -63,7 +63,7 @@ public sealed class RrwebReplayInterop : IRrwebReplayInterop
             throw new ArgumentException("Replay requires at least two recorded events.", nameof(events));
         await Initialize(useCdn, cancellationToken);
         await InvokeVoid("create", cancellationToken, id, element,
-            JsonSerializer.Serialize(events, LibraryJsonContext.Default.JsonElementArray),
+            events,
             JsonSerializer.Serialize(options, LibraryJsonContext.Default.RrwebReplayOptions));
     }
 

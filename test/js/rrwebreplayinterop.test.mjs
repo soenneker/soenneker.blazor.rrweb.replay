@@ -27,7 +27,7 @@ function setup() {
 test('first play starts at zero; resume preserves position and explicit zero seeks', () => {
     const instances = setup();
     const replay = createInterop();
-    replay.create('one', root, events, options);
+    replay.create('one', root, JSON.parse(events), options);
     assert.equal(replay.getCurrentTime('one'), 0);
     replay.play('one', null);
     assert.equal(instances[0].time, 0);
