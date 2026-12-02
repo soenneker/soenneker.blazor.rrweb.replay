@@ -11,7 +11,7 @@ const options = JSON.stringify({ speed: 1 });
 function setup() {
     const instances = [];
     globalThis.rrwebReplay = { Replayer: class {
-        constructor(events, options) { this.events = events; this.options = options; this.time = -100; instances.push(this); }
+        constructor(events, options) { this.iframe = {}; this.events = events; this.options = options; this.time = -100; instances.push(this); }
         play(offset) { this.time = offset; }
         pause(offset) { if (offset !== undefined) this.time = offset; }
         setConfig(config) { Object.assign(this.options, config); }
@@ -28,6 +28,7 @@ test('first play starts at zero; resume preserves position and explicit zero see
     const instances = setup();
     const replay = createInterop();
     replay.create('one', root, JSON.parse(events), options);
+    assert.equal(instances[0].iframe.title, 'Recorded session');
     assert.equal(replay.getCurrentTime('one'), 0);
     replay.play('one', null);
     assert.equal(instances[0].time, 0);

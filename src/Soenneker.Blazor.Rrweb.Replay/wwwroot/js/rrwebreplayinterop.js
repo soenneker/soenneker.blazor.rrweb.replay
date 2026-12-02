@@ -100,8 +100,7 @@ export function createInterop() {
             }
             if (!ordered) events.sort((a, b) => a.timestamp - b.timestamp);
             const player = new Replayer(events, { ...options, root });
-            const frame = root.querySelector(".replayer-wrapper > iframe");
-            if (frame) frame.title = "Recorded session";
+            player.iframe.title = "Recorded session";
             players.set(id, { player, root, liveMode: !!options.liveMode, stopFitting: null });
         },
         play(id, offset) {
