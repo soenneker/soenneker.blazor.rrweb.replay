@@ -47,8 +47,8 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.159" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1933" ExcludeAssets="contentFiles" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.160" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1934" ExcludeAssets="contentFiles" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.15" />
