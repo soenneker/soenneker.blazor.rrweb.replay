@@ -24,7 +24,7 @@
         </PackageReference>
         <PackageReference Include="Soenneker.Quark.Suite" Version="11.0.1878" />
         <PackageReference Include="Soenneker.Serilog.Sinks.Browser.Blazor" Version="11.0.480" />
-        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1041" />
+        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1043" />
     </ItemGroup>
 
     <ItemGroup>
