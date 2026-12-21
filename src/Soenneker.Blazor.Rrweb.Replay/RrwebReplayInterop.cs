@@ -17,6 +17,11 @@ namespace Soenneker.Blazor.Rrweb.Replay;
 
 public sealed class RrwebReplayInterop : IRrwebReplayInterop
 {
+    private static readonly RrwebReplayOptions _defaults = new();
+    private static readonly string _defaultJson = JsonSerializer.Serialize(_defaults, LibraryJsonContext.Default.RrwebReplayOptions);
+    private static readonly object _true = true;
+    private static readonly object _false = false;
+
     private const string _modulePath = "./_content/Soenneker.Blazor.Rrweb.Replay/js/rrwebreplayinterop.min.js";
     private readonly IResourceLoader _resourceLoader;
     private readonly IModuleImportUtil _moduleImportUtil;
@@ -56,7 +61,7 @@ public sealed class RrwebReplayInterop : IRrwebReplayInterop
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         ArgumentNullException.ThrowIfNull(events);
-        options ??= new RrwebReplayOptions();
+        options ??= _defaults;
         if (!double.IsFinite(options.Speed) || options.Speed <= 0)
             throw new ArgumentOutOfRangeException(nameof(options), "Replay speed must be finite and positive.");
         if (!options.LiveMode && events.Length < 2)
@@ -64,7 +69,7 @@ public sealed class RrwebReplayInterop : IRrwebReplayInterop
         await Initialize(useCdn, cancellationToken);
         await InvokeVoid("create", cancellationToken, id, element,
             events,
-            JsonSerializer.Serialize(options, LibraryJsonContext.Default.RrwebReplayOptions));
+            ReferenceEquals(options, _defaults) ? _defaultJson : JsonSerializer.Serialize(options, LibraryJsonContext.Default.RrwebReplayOptions));
     }
 
     public ValueTask Play(string id, double? timeOffset = null, CancellationToken cancellationToken = default)
@@ -90,7 +95,7 @@ public sealed class RrwebReplayInterop : IRrwebReplayInterop
         => Invoke<double>("getCurrentTime", cancellationToken, id);
 
     public ValueTask SetFitToContainer(string id, bool enabled, CancellationToken cancellationToken = default)
-        => InvokeVoid("setFitToContainer", cancellationToken, id, enabled);
+        => InvokeVoid("setFitToContainer", cancellationToken, id, enabled ? _true : _false);
 
     public ValueTask<double> GetDuration(string id, CancellationToken cancellationToken = default)
         => Invoke<double>("getDuration", cancellationToken, id);
