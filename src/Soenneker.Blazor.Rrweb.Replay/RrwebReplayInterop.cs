@@ -19,8 +19,6 @@ public sealed class RrwebReplayInterop : IRrwebReplayInterop
 {
     private static readonly RrwebReplayOptions _defaults = new();
     private static readonly string _defaultJson = JsonSerializer.Serialize(_defaults, LibraryJsonContext.Default.RrwebReplayOptions);
-    private static readonly object _true = true;
-    private static readonly object _false = false;
 
     private const string _modulePath = "./_content/Soenneker.Blazor.Rrweb.Replay/js/rrwebreplayinterop.min.js";
     private readonly IResourceLoader _resourceLoader;
@@ -95,7 +93,7 @@ public sealed class RrwebReplayInterop : IRrwebReplayInterop
         => Invoke<double>("getCurrentTime", cancellationToken, id);
 
     public ValueTask SetFitToContainer(string id, bool enabled, CancellationToken cancellationToken = default)
-        => InvokeVoid("setFitToContainer", cancellationToken, id, enabled ? _true : _false);
+        => InvokeVoid("setFitToContainer", cancellationToken, id, enabled);
 
     public ValueTask<double> GetDuration(string id, CancellationToken cancellationToken = default)
         => Invoke<double>("getDuration", cancellationToken, id);
